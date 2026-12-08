@@ -44,6 +44,7 @@
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
     kernelPackages = pkgs.linuxPackages_latest;
+    supportedFilesystems = [ "exfat" ];
   };
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   time.timeZone = "Europe/Moscow";
@@ -148,7 +149,10 @@
     nix-ld = {
       enable = true;
     };
-    steam.enable = true;
+    steam = {
+      package = pkgs-unstable.steam;
+      enable = true;
+    };
     appimage = {
       enable = true;
       binfmt = true;
@@ -189,7 +193,6 @@
     pkgs.scc
     pkgs.streamlink
     pkgs.docker-compose
-    pkgs.engrampa
     pkgs.unrar
     pkgs.unzip
     pkgs.p7zip
@@ -207,7 +210,6 @@
     pkgs-unstable.stremio-service
     pkgs.helix
     pkgs-unstable.telegram-desktop
-    pkgs-unstable.brave
     pkgs-unstable.prismlauncher
     pkgs.discord
     pkgs.usbimager
@@ -226,12 +228,20 @@
     pkgs.cava
     pkgs-unstable.kdePackages.dolphin
     pkgs-unstable.kdePackages.dolphin-plugins
+    pkgs-unstable.kdePackages.ark
+    pkgs-unstable.kdePackages.kio
+    pkgs-unstable.kdePackages.kio-extras
+    pkgs-unstable.kdePackages.ffmpegthumbs
+    pkgs-unstable.pi-coding-agent
+    pkgs-unstable.woeusb-ng
     config.pkgs-wrapped.foot
     config.pkgs-wrapped.yazi
     config.pkgs-wrapped.nushell
     config.pkgs-wrapped.fuzzel
     config.pkgs-wrapped.btop
     config.pkgs-wrapped.fastfetch
+    inputs.helix-fork.packages.${pkgs.system}.default
+    inputs.multios-usb.packages.${pkgs.system}.default
   ];
 
   environment.sessionVariables = {
@@ -242,6 +252,9 @@
     XCURSOR_SIZE = "20";
     # QT_QML_GENERATE_QMLLS_INI = "ON";
   };
+
+  environment.etc."xdg/menus/applications.menu".source =
+    "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
   hardware = {
     graphics = {
@@ -257,13 +270,11 @@
       pkgs.xdg-desktop-portal-wlr
       pkgs.xdg-desktop-portal
       pkgs.xdg-desktop-portal-termfilechooser
-      pkgs.xdg-desktop-portal-hyprland
       pkgs.kdePackages.xdg-desktop-portal-kde
       pkgs.xdg-desktop-portal-xapp
     ];
     configPackages = [
       pkgs.xdg-desktop-portal-gtk
-      pkgs.xdg-desktop-portal-hyprland
       pkgs.xdg-desktop-portal
     ];
   };

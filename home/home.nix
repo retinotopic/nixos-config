@@ -18,6 +18,15 @@
   };
   config = {
     hjem.users.retinotopic = {
+      xdg.config.files.kdeglobals = {
+        clobber = true;
+
+        text = ''
+          [General]
+          TerminalApplication=${config.pkgs-wrapped.foot}/bin/foot
+          TerminalService=foot.desktop
+        '';
+      };
       directory = "/home/retinotopic";
 
       files = {

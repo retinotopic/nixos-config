@@ -38,7 +38,10 @@
       url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-
+    multios-usb = {
+      url = "github:Mexit/MultiOS-USB";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, ... }@inputs: rec { 
@@ -49,7 +52,6 @@
       inherit system;
       overlays = [
         self.overlays.qsOverlay
-        self.overlays.helixOverlay
       ];
     };
     lib = nixpkgs.lib;
@@ -73,9 +75,6 @@
           withHyprland = true;
           withI3 = false;
         };
-      };
-      helixOverlay = final: prev: {
-        helix = inputs.helix-fork.packages.${prev.system}.default; 
       };
     };
     
