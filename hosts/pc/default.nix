@@ -1,7 +1,8 @@
 { config, lib, pkgs, pkgs-unstable, inputs,... }: {
   imports = [ 
     ./hardware-configuration.nix
-    ../../modules/configuration.nix
+    ../../shared/os.nix
+    ../../shared/programs.nix
   ];
   
   services = {

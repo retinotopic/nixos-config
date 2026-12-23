@@ -1,13 +1,13 @@
 {
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-26.05-chilled/0.1";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     disko.url = "https://flakehub.com/f/nix-community/disko/1.13.0";  
     
     nixpkgs-unstable.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
     # nixpkgs-staging.url = "github:nixos/nixpkgs/staging-next";
     
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "github:quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   
@@ -20,7 +20,7 @@
 
     # REVIEW THOSE BEFORE UPDATING FLAKE LOCK FILE!!!!!!!!!!!!
     helium-flake = {
-      url = "github:oxcl/nix-flake-helium-browser";
+      url = "github:amaanq/helium-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     happ-nix = {
@@ -36,10 +36,6 @@
     };
     hjem = {
       url = "github:feel-co/hjem";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    multios-usb = {
-      url = "github:Mexit/MultiOS-USB";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
