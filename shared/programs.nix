@@ -124,20 +124,24 @@
 
   xdg.portal = {
     enable = true;
-    wlr.enable = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-gtk
-      pkgs.xdg-desktop-portal-wlr
-      pkgs.xdg-desktop-portal
-      pkgs.xdg-desktop-portal-termfilechooser
-      pkgs.kdePackages.xdg-desktop-portal-kde
-      pkgs.xdg-desktop-portal-xapp
+
+    extraPortals = with pkgs; [
+      kdePackages.xdg-desktop-portal-kde
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-gnome
     ];
-    configPackages = [
-      pkgs.xdg-desktop-portal-gtk
-      pkgs.xdg-desktop-portal
-    ];
+
+    config.niri = {
+      default = lib.mkForce [
+        "gnome"
+        "gtk"
+      ];
+
+      "org.freedesktop.impl.portal.FileChooser" =
+        lib.mkForce [ "kde" ];
+    };
   };
+
 
 }
 
